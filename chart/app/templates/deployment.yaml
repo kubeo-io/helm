@@ -141,6 +141,16 @@ spec:
             {{- toYaml .command | nindent 12 }}
           {{- end }}
 
+          {{- if or $.Values.envFrom .envFrom }}
+          envFrom:
+            {{- with $.Values.envFrom }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+            {{- with .envFrom }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          {{- end }}
+
           env:
           {{- if $.Values.secretManager.enabled }}
           {{- range $.Values.secretManager.secrets }}
@@ -320,6 +330,16 @@ spec:
           {{- if .lifecycle }}
           lifecycle:
             {{- toYaml .lifecycle | nindent 12 }}
+          {{- end }}
+
+          {{- if or $.Values.envFrom .envFrom }}
+          envFrom:
+            {{- with $.Values.envFrom }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+            {{- with .envFrom }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
 
           env:
